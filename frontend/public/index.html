@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>School Management System</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+<!-- ── Toast Container ───────────────────── -->
+<div id="toast-container"></div>
+
+<!-- ══════════════════════════════════════════
+     AUTH SCREEN
+══════════════════════════════════════════ -->
+<div id="auth-screen">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <div class="auth-logo-icon">🏫</div>
+      <div>
+        <h1>EduManage</h1>
+        <p>School Management System</p>
+      </div>
+    </div>
+    <h2>Welcome back</h2>
+    <p class="subtitle">Sign in to your account to continue</p>
+    <form id="login-form">
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" class="form-control" placeholder="admin@school.com" required />
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" class="form-control" placeholder="••••••••" required />
+      </div>
+      <button type="submit" class="btn btn-primary btn-block" id="login-btn">Sign In</button>
+    </form>
+    <p style="margin-top:20px;font-size:12px;color:var(--text-muted);text-align:center">
+      Default admin: <strong>admin@school.com</strong> / <strong>Admin@123</strong>
+    </p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     MAIN APP
+══════════════════════════════════════════ -->
+<div id="app" style="display:none">
+
+  <!-- ── Sidebar ──────────────────────────── -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo-icon">🏫</div>
+      <div>
+        <h2>EduManage</h2>
+        <span>School Management</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Overview</div>
+      <div class="nav-item active" data-page="dashboard" onclick="navigateTo('dashboard')">
+        <span class="icon">📊</span> Dashboard
+      </div>
+
+      <div class="nav-section-label">People</div>
+      <div class="nav-item" data-page="students" onclick="navigateTo('students')">
+        <span class="icon">🎓</span> Students
+      </div>
+      <div class="nav-item" data-page="teachers" onclick="navigateTo('teachers')">
+        <span class="icon">👨‍🏫</span> Teachers
+      </div>
+
+      <div class="nav-section-label">Academic</div>
+      <div class="nav-item" data-page="classes" onclick="navigateTo('classes')">
+        <span class="icon">🏫</span> Classes
+      </div>
+      <div class="nav-item" data-page="attendance" onclick="navigateTo('attendance')">
+        <span class="icon">✅</span> Attendance
+      </div>
+      <div class="nav-item" data-page="exams" onclick="navigateTo('exams')">
+        <span class="icon">📝</span> Exams
+      </div>
+
+      <div class="nav-section-label">Administration</div>
+      <div class="nav-item" data-role="admin" data-page="fees" onclick="navigateTo('fees')">
+        <span class="icon">💰</span> Fee Management
+      </div>
+      <div class="nav-item" data-page="notices" onclick="navigateTo('notices')">
+        <span class="icon">📋</span> Notices
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-pill" onclick="logout()">
+        <div class="user-avatar" id="user-avatar-text">A</div>
+        <div class="user-pill-info">
+          <p id="user-name">Admin</p>
+          <span id="user-role">admin</span>
+        </div>
+        <span style="margin-left:auto;color:var(--text-light);font-size:18px">⏻</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── Main Content ─────────────────────── -->
+  <div class="main-content">
+    <header class="top-bar">
+      <h1 id="page-title">Dashboard</h1>
+      <div style="display:flex;align-items:center;gap:12px">
+        <span style="font-size:13px;color:var(--text-muted)" id="current-date"></span>
+      </div>
+    </header>
+    <main class="page-content" id="page-content">
+      <!-- Dynamic page content injected here -->
+    </main>
+  </div>
+
+</div><!-- /#app -->
+
+<script src="/js/app.js"></script>
+<script>
+  // Show current date in top bar
+  document.getElementById('current-date').textContent =
+    new Date().toLocaleDateString('en-IN', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+</script>
+</body>
+</html>
